@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Inc. — Главная</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            background-color: #12141c; 
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            box-sizing: border-box;
+        }
+
+        .menu-burger {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            background: #1a1d29;
+            border: 1px solid #2d3748;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            z-index: 99;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: 0.3s;
+        }
+
+        .menu-burger:hover {
+            border-color: #0066ff;
+            box-shadow: 0 0 10px rgba(0, 102, 255, 0.3);
+        }
+
+        .menu-burger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background-color: #ffffff;
+            transition: 0.3s;
+        }
+
+        /* КНОПКИ СВЯЗИ В ШАПКЕ */
+        .header-links {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            display: flex;
+            gap: 12px;
+            z-index: 99;
+        }
+
+        .header-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            background: #1a1d29;
+            border: 1px solid #2d3748;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .header-btn svg, .header-btn span {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-btn.vk-btn:hover {
+            border-color: #0077ff;
+            box-shadow: 0 0 10px rgba(0, 119, 255, 0.4);
+            background: #212638;
+        }
+
+        .header-btn.forum-btn:hover {
+            border-color: #ffaa00;
+            box-shadow: 0 0 10px rgba(255, 170, 0, 0.4);
+            background: #2b241a;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -320px; 
+            width: 300px;
+            height: 100vh;
+            background-color: #161824;
+            border-right: 1px solid #2d3748;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.5);
+            padding: 40px 20px;
+            box-sizing: border-box;
+            z-index: 100;
+            transition: transform 0.4s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        .sidebar.active { transform: translateX(320px); }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #515f73;
+            font-size: 24px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover { color: #0066ff; }
+
+        .menu-list {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .menu-item {
+            background-color: #1e2130;
+            color: #e2e8f0;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover { border-color: rgba(0, 102, 255, 0.3); background-color: #24293d; }
+        .menu-item.active-tab { background-color: #0055e6; color: #ffffff; border-color: #0066ff; box-shadow: 0 0 15px rgba(0, 102, 255, 0.4); }
+
+        .overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(2px); z-index: 98; display: none; }
+        .overlay.active { display: block; }
+
+        .header { text-align: center; margin-bottom: 30px; padding-top: 40px; }
+        .main-title { font-size: 54px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin: 0 0 25px 0; color: #0066ff; text-shadow: 0 0 25px rgba(0, 102, 255, 0.6); }
+
+        h2 { color: #0066ff; font-size: 24px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; }
+        .card-box { background-color: #1a1d29; border: 1px solid #2d3748; border-left: 6px solid #0066ff; padding: 25px; border-radius: 0 16px 16px 0; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+        .card-box p { margin: 0; line-height: 1.6; font-size: 16px; color: #ffffff; }
+        .quote { color: #00f0ff; font-style: italic; font-size: 15px; margin-top: 15px; font-weight: 600; text-shadow: 0 0 10px rgba(0, 240, 255, 0.3); }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 40px; }
+        @media (max-width: 600px) { .stats-grid { grid-template-columns: 1fr; } }
+        .stat-card { background-color: #1a1d29; border: 1px solid #2d3748; padding: 30px; border-radius: 14px; text-align: center; }
+        .stat-number { font-size: 36px; font-weight: 900; color: #0066ff; text-shadow: 0 0 15px rgba(0, 102, 255, 0.4); margin-bottom: 10px; }
+        .stat-label { font-size: 13px; color: #0066ff; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; display: block; }
+
+        .team-table { width: 100%; margin-bottom: 40px; background-color: #161824; border-radius: 12px; overflow: hidden; border: 1px solid #2d3748; }
+        .team-row { border-bottom: 1px solid #2d3748; display: flex; justify-content: space-between; align-items: center; padding: 15px 25px; }
+        .team-row:last-child { border-bottom: none; }
+        .team-name { color: #0066ff; font-weight: 700; font-size: 16px; flex: 1; }
+        .team-role { color: #ffffff; font-size: 15px; flex: 1; text-align: center; }
+        .team-vk { flex: 1; text-align: right; }
+        .vk-link { color: #a0aec0; text-decoration: none; font-size: 14px; border: 1px solid #2d3748; padding: 10px 18px; border-radius: 6px; background-color: #1a1d29; transition: 0.3s; display: inline-block; font-weight: 600; }
+        .vk-link:hover { border-color: #0066ff; color: #ffffff; background-color: #0055e6; }
+
+        .log-table { width: 100%; border-collapse: collapse; background-color: #161824; border: 1px solid #2d3748; border-radius: 12px; overflow: hidden; margin-bottom: 45px; }
+        .log-table th { background-color: #1a1d29; color: #0066ff; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; padding: 16px 20px; text-align: left; border-bottom: 2px solid #2d3748; }
+        .log-table td { padding: 14px 20px; border-bottom: 1px solid #2d3748; font-size: 15px; color: #e2e8f0; }
+        .log-table tr:last-child td { border-bottom: none; }
+        .log-name { font-weight: 700; color: #ffffff; }
+        .log-org { font-weight: 600; color: #00f0ff; }
+        
+        .status-success { color: #10b981; font-weight: 700; text-shadow: 0 0 10px rgba(16, 185, 129, 0.2); }
+        .status-psg { color: #f59e0b; font-weight: 700; text-shadow: 0 0 10px rgba(245, 158, 11, 0.2); }
+        .status-fired { color: #ef4444; font-weight: 700; text-shadow: 0 0 10px rgba(239, 68, 68, 0.2); }
+        .log-date { color: #718096; font-size: 14px; }
+
+        @media (max-width: 768px) { 
+            .log-table, .log-table tbody, .log-table tr, .log-table td, .log-table th { display: block; width: 100%; box-sizing: border-box; } 
+            .log-table th { display: none; } 
+            .log-table tr { border-bottom: 2px solid #2d3748; padding: 15px; } 
+            .log-table td { border: none; padding: 6px 0; display: flex; justify-content: space-between; } 
+            .log-table td::before { content: attr(data-label); font-size: 12px; text-transform: uppercase; color: #515f73; font-weight: bold; } 
+        }
+        
+        .page-content { display: none; }
+        .page-content.visible { display: block; }
+
+        .car-showroom { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .car-box-card { background-color: #1a1d29; border: 1px solid #2d3748; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.3s; }
+        .car-box-card:hover { border-color: #0066ff; box-shadow: 0 5px 15px rgba(0, 102, 255, 0.2); transform: translateY(-3px); }
+        .car-card-header { padding: 15px; background: #161824; font-weight: 700; font-size: 16px; border-bottom: 1px solid #2d3748; display: flex; justify-content: space-between; }
+        .car-card-img-link { display: block; width: 100%; height: 180px; overflow: hidden; background: #12141c; }
+        .car-card-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .car-box-card:hover .car-card-img { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <!-- КНОПКА БУРГЕРА -->
+    <div class="menu-burger" id="burgerBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- КНОПКИ СВЯЗИ В ПРАВОМ ВЕРХНЕМ УГЛУ -->
+    <div class="header-links">
+        <a href="https://gta-mobile.ru" target="_blank" class="header-btn forum-btn" title="Форум семьи">
+            <span>🏛️</span>
+        </a>
+        <a href="https://vk.ru" target="_blank" class="header-btn vk-btn" title="Группа VK">
+            <svg viewBox="0 0 24 24">
+                <path d="M19.14 2H4.86A2.86 2.86 0 0 0 2 4.86v14.28A2.86 2.86 0 0 0 4.86 22h14.28a2.86 2.86 0 0 0 2.86-2.86V4.86A2.86 2.86 0 0 0 19.14 2zm2.11 13.56c0 .32-.03.62-.1.9-.34 1.38-1.44 2.48-2.82 2.82-.28.07-.58.1-.9.1H6.57c-.32 0-.62-.03-.9-.1-1.38-.34-2.48-1.44-2.82-2.82-.07-.28-.1-.58-.1-.9V8.44c0-.32.03-.62.1-.9.34-1.38 1.44-2.48 2.82-2.82.28-.07.58-.1.9-.1h10.86c.32 0 .62.03.9.1 1.38.34 2.48 1.44 2.82 2.82.07.28.1.58.1.9v7.12zM17.61 9.03c.17-.56-.22-.97-.81-.97h-2.71c-.5 0-.73.26-.85.55 0 0-1.38 3.35-3.33 5.53-.63.63-.91.83-1.26.83-.17 0-.42-.2-.42-.77v-5.17c0-.5-.14-.73-.55-.73H5.43c-.31 0-.5.23-.5.45 0 .47.71.58.78 1.91v2.88c0 .63-.11.75-.36.75-.67 0-2.3-2.36-3.27-5.07-.19-.53-.37-.75-.88-.75H1.44c-.56 0-.67.26-.67.57 0 .53.68 3.19 3.19 6.7 1.67 2.4 4.02 3.69 6.16 3.69 1.28 0 1.44-.29 1.44-.79v-2.43c0-.57.12-.68.52-.68.29 0 .8.15 1.97 1.28 1.34 1.34 1.56 1.96 2.32 1.96h2.71c.56 0 .84-.28.68-.83-.18-.55-.81-1.35-1.1-1.71-.16-.2-.4-.49-.47-.59-.1-.13-.07-.29 0-.4 0 0 .32-.45.71-.97 1.36-1.84 2.1-3.08 2.22-3.55z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- БОКОВОЕ МЕНЮ (Убраны href="#") -->
+    <div class="sidebar" id="sidebarMenu">
+        <button class="close-btn" id="closeBtn">&times;</button>
+        <div class="menu-list">
+            <button class="menu-item active-tab" id="toMainTab">Главная</button>
+            <button class="menu-item" id="toTeamTab">Руководство</button>
+            <button class="menu-item" id="toHouseTab">Дворец и Автопарк</button>
+            <button class="menu-item" id="toAchieveTab">Достижения</button>
+            <button class="menu-item" id="toAlliesTab">Союзы</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="menuOverlay"></div>
+
+    <div class="wrapper">
+        <header class="header">
+            <h1 class="main-title">Phoenix Inc.</h1>
+        </header>
+
+        <!-- СТРАНИЦА 1: ГЛАВНАЯ -->
+        <div id="mainPage" class="page-content visible">
+            <div class="card-box">
+                <h2>О нас</h2>
+                <p>Добро пожаловать на официальный портал семьи Phoenix Inc. Мы — сплоченное сообщество, стремящееся к вершинам влияния и процветания.</p>
+                <div class="quote">«Возрождаясь из пепла, мы становимся сильнее»</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Численность участников</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">VIP</div>
+                    <div class="stat-label">Статус семьи</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 2: РУКОВОДСТВО -->
+        <div id="teamPage" class="page-content">
+            <section>
+                <h2>Руководство семьи</h2>
+                <div class="team-table">
+                    <div class="team-row"><div class="team-name">Devin Morris</div><div class="team-role">Основатель</div><div class="team-vk"><a href="https://vk.ru" class="vk-link" target="_blank">Связь VK</a></div></div>
+                    <div class="team-row"><div class="team-name">Ava Morris</div><div class="team-role">Со-Основатель</div><div class="team-vk"><a href="https://vk.ru" class="vk-link" target="_blank">Связь VK</a></div></div>
+                    <div class="team-row"><div class="team-name">Kyle Morris</div><div class="team-role">Со-Основатель</div><div class="team-vk"><a href="https://vk.ru" class="vk-link" target="_blank">Связь VK</a></div></div>
+                    <div class="team-row"><div class="team-name">Clifton_Manikiweick</div><div class="team-role">Со-Основатель</div><div class="team-vk"><a href="https://vk.ru" class="vk-link" target="_blank">Связь VK</a></div></div>
+                    <div class="team-row"><div class="team-name">Timophey Ginievskey</div><div class="team-role">Со-Основатель</div><div class="team-vk"><a href="https://vk.ru" class="vk-link" target="_blank">Связь VK</a></div></div>
+                    <div class="team-row"><div class="team-name">Jacob Hellstrom</div><div class="team-role">Со-Основатель</div><div class="team-vk"><a href="https://vk.ru" class="vk-link" target="_blank">Связь VK</a></div></div>
+                    <div class="team-row"><div class="team-name">Ryan_Rockwell</div><div class="team-role">Со-Основатель</div><div class="team-vk"><a href="https://vk.ru" class="vk-link" target="_blank">Связь VK</a></div></div>
+                </div>
+            </section>
+        </div>
+        <!-- СТРАНИЦА 3: ДВОРЕЦ И АВТОПАРК -->
+        <div id="housePage" class="page-content">
+            <section style="margin-bottom: 40px;">
+                <h2>I. Дворец и База</h2>
+                <div class="card-box">
+                    <p>
+                        📍 Наш главный штаб расположен в районе <strong>[Название района]</strong>, номер дома на карте: <strong>[№ Дома]</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>II. Автопарк семьи</h2>
+                <div class="car-showroom">
+                    <div class="car-box-card">
+                        <div class="car-card-header">🚗 <span>BMW X7</span></div>
+                        <span class="car-card-img-link">
+                            <img src="https://placehold.co" alt="BMW X7" class="car-card-img">
+                        </span>
+                    </div>
+                    <div class="car-box-card">
+                        <div class="car-card-header">🚗 <span>BMW M5 F90</span></div>
+                        <span class="car-card-img-link">
+                            <img src="https://placehold.co" alt="BMW M5 F90" class="car-card-img">
+                        </span>
+                    </div>
+                    <div class="car-box-card">
+                        <div class="car-card-header">🚗 <span>Lamborghini Urus</span></div>
+                        <span class="car-card-img-link">
+                            <img src="https://placehold.co" alt="Lamborghini Urus" class="car-card-img">
+                        </span>
+                    </div>
+                    <div class="car-box-card">
+                        <div class="car-card-header">🏍️ <span>BMW 1000Р</span></div>
+                        <span class="car-card-img-link">
+                            <img src="https://placehold.co" alt="BMW 1000P" class="car-card-img">
+                        </span>
+                    </div>
+                    <div class="car-box-card">
+                        <div class="car-card-header">🚗 <span>Lamborghini Hurakan</span></div>
+                        <span class="car-card-img-link">
+                            <img src="https://placehold.co" alt="Lamborghini Hurakan" class="car-card-img">
+                        </span>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- СТРАНИЦА 4: ДОСТИЖЕНИЯ -->
+        <div id="achievePage" class="page-content">
+            <section>
+                <h2>Лог лидеров организаций из семьи Phoenix</h2>
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>Nick Name</th>
+                            <th>Organization</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="log-name" data-label="Nick Name">Christopher Morris</td><td class="log-org" data-label="Organization">GOV</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">21.09.2024 - 19.10.2024</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Vittorio Hathaway</td><td class="log-org" data-label="Organization">LSPD</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">12.07.2024 - 13.08.2024</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Vittorio Hathaway</td><td class="log-org" data-label="Organization">LSPD</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">13.08.2025 - 11.09.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Kyle Hathaway</td><td class="log-org" data-label="Organization">LSPD</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">11.09.2024 - 13.10.2024</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Kyle Morris</td><td class="log-org" data-label="Organization">LSPD</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">13.10.2024 - 11.11.2024</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Oscar Davis</td><td class="log-org" data-label="Organization">LSPD</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">11.11.2024 - 11.12.2024</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Cody_Ford</td><td class="log-org" data-label="Organization">LVPD</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">08.12.2024 - 07.01.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Jacob Hellstrom</td><td class="log-org" data-label="Organization">MCLS</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">27.12.2024 - 24.01.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Christopher Morris</td><td class="log-org" data-label="Organization">GOV</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">31.12.2024 - 02.02.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Oliver Hammerheads</td><td class="log-org" data-label="Organization">WMC</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">23.01.2025 - 11.02.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Vorttex Sawamura</td><td class="log-org" data-label="Organization">Yakuza</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">04.02.2025 - 01.03.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Florian Hardful</td><td class="log-org" data-label="Organization">BMC</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">17.02.2025 - 07.03.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Cody Perinz</td><td class="log-org" data-label="Organization">HAMC</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">28.01.2025 - 18.02.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Jacob Hellstrom</td><td class="log-org" data-label="Organization">FBI</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">19.02.2025 - 21.03.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Leonardo Desaretti</td><td class="log-org" data-label="Organization">BMC</td><td class="status-fired" data-label="Status">Снят</td><td class="log-date" data-label="Date">14.04.2025 - 27.04.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Devin Morris</td><td class="log-org" data-label="Organization">GOV</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">27.03.2025 - 30.04.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Devin Morris</td><td class="log-org" data-label="Organization">LVPD</td><td class="status-psg" data-label="Status">ПСЖ</td><td class="log-date" data-label="Date">28.06.2025 - 23.07.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Jacob Hellstrom</td><td class="log-org" data-label="Organization">FBI</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">22.06.2025 - 21.07.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Oliver Beck</td><td class="log-org" data-label="Organization">WMC</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">28.06.2025 - 14.07.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Cho Hardfull</td><td class="log-org" data-label="Organization">WMC</td><td class="status-psg" data-label="Status">ПСЖ</td><td class="log-date" data-label="Date">25.07.2025 - 28.07.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Raymond Morton</td><td class="log-org" data-label="Organization">ANGF</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">13.08.2025 - 11.09.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Joan Brown</td><td class="log-org" data-label="Organization">MCLV</td><td class="status-fired" data-label="Status">Снят</td><td class="log-date" data-label="Date">30.06.2025 - 28.07.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Archi Morris</td><td class="log-org" data-label="Organization">Vagos</td><td class="status-psg" data-label="Status">ПСЖ</td><td class="log-date" data-label="Date">03.09.2025 - 20.09.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Joseph McCarthy</td><td class="log-org" data-label="Organization">SFPD</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">31.08.2025 - 30.09.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Jack Karklovich</td><td class="log-org" data-label="Organization">ANGF</td><td class="status-psg" data-label="Status">ПСЖ</td><td class="log-date" data-label="Date">20.09.2025 - 19.10.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Islandar Khayon</td><td class="log-org" data-label="Organization">MCLV</td><td class="status-psg" data-label="Status">ПСЖ</td><td class="log-date" data-label="Date">04.10.2025 - 13.10.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Alexander Lavrov</td><td class="log-org" data-label="Organization">RM</td><td class="status-success" data-label="Status">Успешно</td><td class="log-date" data-label="Date">06.10.2025 - 05.11.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Jacob Beck</td><td class="log-org" data-label="Organization">LSPD</td><td class="status-psg" data-label="Status">ПСЖ</td><td class="log-date" data-label="Date">06.10.2025 - 25.10.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Jacob Hellstrom</td><td class="log-org" data-label="Organization">MCLS</td><td class="status-psg" data-label="Status">ПСЖ</td><td class="log-date" data-label="Date">09.10.2025 - 08.11.2025</td></tr>
+                        <tr><td class="log-name" data-label="Nick Name">Colin Morris</td><td class="log-org" data-label="Organization">SFPD</td><td class="status-psg" data-label="Status">ПСЖ</td><td class="log-date" data-label="Date">12.11.2025 - 05.12.2025</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+        <!-- СТРАНИЦА 5: СОЮЗЫ -->
+        <div id="alliesPage" class="page-content">
+            <section>
+                <h2>Союзы семьи Phoenix</h2>
+                <div class="card-box" style="padding: 40px 30px; background-color: #161824; text-align: center; border: 1px solid #2d3748; border-left: 6px solid #0066ff;">
+                    <p style="font-size: 24px; font-weight: 900; text-transform: uppercase; color: #ffffff; letter-spacing: 1px; line-height: 1.5; margin: 0;">
+                        Мы волки одиночки, двигаемся соло, нам никто не нужен
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+<script>
+    const burgerBtn = document.getElementById('burgerBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    const toMainTab = document.getElementById('toMainTab');
+    const toTeamTab = document.getElementById('toTeamTab');
+    const toHouseTab = document.getElementById('toHouseTab');
+    const toAchieveTab = document.getElementById('toAchieveTab');
+    const toAlliesTab = document.getElementById('toAlliesTab');
+    
+    const mainPage = document.getElementById('mainPage');
+    const teamPage = document.getElementById('teamPage');
+    const housePage = document.getElementById('housePage');
+    const achievePage = document.getElementById('achievePage');
+    const alliesPage = document.getElementById('alliesPage');
+
+    burgerBtn.addEventListener('click', () => { sidebarMenu.classList.add('active'); menuOverlay.classList.add('active'); });
+    const closeMenu = () => { sidebarMenu.classList.remove('active'); menuOverlay.classList.remove('active'); };
+    closeBtn.addEventListener('click', closeMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+
+    const resetTabs = () => {
+        toMainTab.classList.remove('active-tab'); toTeamTab.classList.remove('active-tab');
+        toHouseTab.classList.remove('active-tab'); toAchieveTab.classList.remove('active-tab'); 
+        toAlliesTab.classList.remove('active-tab');
+        
+        mainPage.classList.remove('visible'); teamPage.classList.remove('visible');
+        housePage.classList.remove('visible'); achievePage.classList.remove('visible'); 
+        alliesPage.classList.remove('visible');
+    };
+
+    // Теперь переключение работает чисто на уровне кнопок, без участия хэшей URL
+    toMainTab.addEventListener('click', () => { resetTabs(); mainPage.classList.add('visible'); toMainTab.classList.add('active-tab'); closeMenu(); });
+    toTeamTab.addEventListener('click', () => { resetTabs(); teamPage.classList.add('visible'); toTeamTab.classList.add('active-tab'); closeMenu(); });
+    toHouseTab.addEventListener('click', () => { resetTabs(); housePage.classList.add('visible'); toHouseTab.classList.add('active-tab'); closeMenu(); });
+    toAchieveTab.addEventListener('click', () => { resetTabs(); achievePage.classList.add('visible'); toAchieveTab.classList.add('active-tab'); closeMenu(); });
+    toAlliesTab.addEventListener('click', () => { resetTabs(); alliesPage.classList.add('visible'); toAlliesTab.classList.add('active-tab'); closeMenu(); });
+</script>
+</body>
+</html>
